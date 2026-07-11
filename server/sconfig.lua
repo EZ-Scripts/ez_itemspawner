@@ -92,21 +92,21 @@ SConfig.GetItems = function()
             item = "WEAPON_MELEE_KNIFE_RUSTIC",
             type = "weapon",
         },]]
-        {
+        --[[{
             label = "Knife Horror",
             item = "WEAPON_MELEE_KNIFE_HORROR",
             type = "weapon",
-        },
+        },]]
         {
             label = "Knife Civil War",
             item = "WEAPON_MELEE_KNIFE_CIVIL_WAR",
             type = "weapon",
         },
-        {
+        --[[{
             label = "Knife Jawbone",
             item = "WEAPON_MELEE_KNIFE_JAWBONE",
             type = "weapon",
-        },
+        },]]
         {
             label = "Knife Miner",
             item = "WEAPON_MELEE_KNIFE_MINER",
