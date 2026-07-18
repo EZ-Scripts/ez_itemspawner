@@ -88,7 +88,8 @@ function createItemCard(item) {
     itemCard.innerHTML = `
         <img src="${imageUrl}" alt="${item.item}" onerror="this.onerror=null; this.src='${placeholderImage}'">
         <div class="item-name">${item.label}</div>
-        <input type="number" class="quantity-selector" min="1" value="${selectedItems[item.item] ? selectedItems[item.item].quantity || 1 : 1}" 
+        <div class="item-id">${item.item}</div>
+        <input type="number" class="quantity-selector" min="1" value="${selectedItems[item.item] ? selectedItems[item.item].quantity || 1 : 1}"
                 data-item-id="${item.item}" oninput="updateQuantity('${item.item}', this.value)">
     `;
 

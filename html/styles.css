@@ -114,6 +114,16 @@ body {
     overflow: hidden;
 }
 
+.item-card .item-id {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 0.25rem;
+    margin-bottom: 0.25rem;
+}
+
 /* Quantity Selector */
 .quantity-selector {
     background-color: var(--primary-color);
