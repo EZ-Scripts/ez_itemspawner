@@ -1,16 +1,18 @@
 -- Changable Variables
 CommandName = "adminitems" -- Command to open the menu
 -------------------------------------
-
-local openFirst = true
+local items = nil
 
 -- Open the item spawner menu
 --- @param players table The list of players nearby
 --- @param Items table The list of items and weapons
 RegisterNetEvent("ez_itemspawner:open", function(players, Items)
+    if Items and type(Items) == "table" then
+        items = Items
+    end
     SendNUIMessage({
         type = "show",
-        items = Items,
+        items = items,
         players = players,
     })
     SetNuiFocus(true, true)
@@ -18,12 +20,11 @@ end)
 
 -- Register the command to open the menu
 RegisterCommand(CommandName, function()
-    if openFirst then
-        TriggerServerEvent("ez_itemspawner:server:openFirst")
-        openFirst = false
+    if items == nil then
+        TriggerServerEvent("ez_itemspawner:server:open", true)
         return
     end
-    TriggerServerEvent("ez_itemspawner:server:open")
+    TriggerServerEvent("ez_itemspawner:server:open", false)
 end, false)
 
 -- Close the item spawner menu

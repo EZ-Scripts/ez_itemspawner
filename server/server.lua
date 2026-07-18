@@ -15,13 +15,14 @@ end
 
 -- Open the item spawner menu
 --- @param source number The source of the player
+--- @param openFirst boolean Whether to open the menu for the first time
 --- @return nil
-local function openSpawner(source)
+local function openSpawner(source, openFirst)
     if not SConfig.PermissionCheck(source) then
         return SConfig.Notify(SConfig.Locale.NoPermission, source)
     end
     local players = getPlayers(source)
-    TriggerClientEvent("ez_itemspawner:open", source, players, Items)
+    TriggerClientEvent("ez_itemspawner:open", source, players, (openFirst and Items) or nil)
 end
 
 local identifiers_cache = {}
@@ -135,16 +136,10 @@ local function sendToDiscord(name, message, players)
     )
 end
 
--- Open the item spawner menu for the first time
-RegisterNetEvent("ez_itemspawner:server:openFirst", function()
-    local _source<const> = source
-    openSpawner(_source)
-end)
-
 -- Open the item spawner menu
-RegisterNetEvent("ez_itemspawner:server:open", function()
+RegisterNetEvent("ez_itemspawner:server:open", function(openFirst)
     local _source<const> = source
-    openSpawner(_source)
+    openSpawner(_source, openFirst)
 end)
 
 -- Spawn items for a player
