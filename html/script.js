@@ -24,6 +24,8 @@ const closeModal = document.getElementById('close-modal');
 const searchInput = document.getElementById('search');
 const grid = document.getElementById('item-grid');
 const paginationContainer = document.getElementById('pagination');
+const emptyState = document.getElementById('empty-state');
+const selectedCountLabel = document.getElementById('selected-count');
 
 playerSearch.value = selectedPlayerName;
 
@@ -129,7 +131,9 @@ function renderPage() {
     const start = (currentPage - 1) * itemsPerPage;
     const end = start + itemsPerPage;
     const pageItems = filteredItems.slice(start, end);
-    
+
+    emptyState.classList.toggle('hidden', filteredItems.length > 0);
+
     pageItems.forEach(item => {
         grid.appendChild(createItemCard(item));
     });
@@ -148,17 +152,24 @@ function createItemCard(item) {
     }
 
     const imageUrl = `${imagePath}${item.item}.png`;
-    
+
     itemCard.innerHTML = `
-        <img src="${imageUrl}" alt="${item.item}" onerror="this.onerror=null; this.src='${placeholderImage}'">
+        <div class="item-image-wrap">
+            <img src="${imageUrl}" alt="${item.item}" onerror="this.onerror=null; this.src='${placeholderImage}'">
+        </div>
         <div class="item-name">${item.label}</div>
         <div class="item-id">${item.item}</div>
-        <input type="number" class="quantity-selector" min="1" value="${selectedItems[item.item] ? selectedItems[item.item].quantity || 1 : 1}"
-                data-item-id="${item.item}" oninput="updateQuantity('${item.item}', this.value)">
+        <div class="quantity-control">
+            <button type="button" class="qty-btn qty-decrease" aria-label="Decrease quantity">&minus;</button>
+            <input type="number" class="quantity-selector" min="1" value="${selectedItems[item.item] ? selectedItems[item.item].quantity || 1 : 1}"
+                    data-item-id="${item.item}" oninput="updateQuantity('${item.item}', this.value)">
+            <button type="button" class="qty-btn qty-increase" aria-label="Increase quantity">+</button>
+        </div>
     `;
 
+    const quantityInput = itemCard.querySelector('.quantity-selector');
+
     if (item.limit) {
-        const quantityInput = itemCard.querySelector('.quantity-selector');
         quantityInput.addEventListener('change', () => {
             const quantity = parseInt(quantityInput.value, 10);
             if (quantity > item.limit) {
@@ -168,13 +179,31 @@ function createItemCard(item) {
         });
     }
 
+    itemCard.querySelector('.qty-decrease').addEventListener('click', (e) => {
+        e.stopPropagation();
+        adjustQuantity(quantityInput, -1, item.limit);
+    });
+
+    itemCard.querySelector('.qty-increase').addEventListener('click', (e) => {
+        e.stopPropagation();
+        adjustQuantity(quantityInput, 1, item.limit);
+    });
+
     itemCard.addEventListener('click', (e) => {
-        if (e.target.tagName !== 'INPUT') {
-            toggleSelection(itemCard, item);
-        }
+        if (e.target.closest('.quantity-control')) return;
+        toggleSelection(itemCard, item);
     });
 
     return itemCard;
+}
+
+// Adjust Quantity via Stepper Buttons
+function adjustQuantity(quantityInput, delta, limit) {
+    let quantity = (parseInt(quantityInput.value, 10) || 1) + delta;
+    if (quantity < 1) quantity = 1;
+    if (limit && quantity > limit) quantity = limit;
+    quantityInput.value = quantity;
+    updateQuantity(quantityInput.dataset.itemId, quantity);
 }
 
 // Toggle Item Selection
@@ -189,6 +218,8 @@ function toggleSelection(itemCard, item) {
         itemCard.classList.add('selected');
         selectedItems[item.item] = { quantity, item: item.item, label: item.label, type: item.type };
     }
+
+    updateSelectedCount();
 }
 
 // Update Quantity of Selected Items
@@ -201,6 +232,13 @@ function updateQuantity(itemId, newQuantity) {
             delete selectedItems[itemId];
         }
     }
+}
+
+// Update the Selected Count Badge
+function updateSelectedCount() {
+    const count = Object.keys(selectedItems).length;
+    selectedCountLabel.textContent = `${count} selected`;
+    nextButton.disabled = count === 0;
 }
 
 // Handle Search
@@ -243,7 +281,14 @@ nextButton.addEventListener('click', () => {
     previewList.innerHTML = '';
     Object.values(selectedItems).forEach(item => {
         const itemPreview = document.createElement('div');
-        itemPreview.textContent = `${item.label} x${item.quantity}`;
+        itemPreview.classList.add('preview-item');
+        itemPreview.innerHTML = `
+            <div class="preview-item-info">
+                <span class="preview-item-label">${item.label}</span>
+                <span class="preview-item-id">${item.item}</span>
+            </div>
+            <span class="preview-item-qty">x${item.quantity}</span>
+        `;
         previewList.appendChild(itemPreview);
     });
 
@@ -256,6 +301,7 @@ deselectAll.addEventListener('click', () => {
     document.querySelectorAll('.selected').forEach(itemCard => {
         itemCard.classList.remove('selected');
     });
+    updateSelectedCount();
 });
 
 // Close Modal
@@ -287,4 +333,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Initialize on Load
-document.addEventListener('DOMContentLoaded', initializeGrid);
+document.addEventListener('DOMContentLoaded', () => {
+    initializeGrid();
+    updateSelectedCount();
+});

@@ -8,35 +8,53 @@
 </head>
 <body>
     <div id="item-container">
+        <div id="panel-header">
+            <div class="panel-title">
+                <span class="title-accent"></span>
+                <h1>Item Spawner</h1>
+            </div>
+            <span id="selected-count">0 selected</span>
+        </div>
+
         <div id="search-bar">
             <input type="text" id="search" placeholder="Search items..." oninput="filterItems()">
         </div>
+
         <div id="item-grid">
             <!-- Items will be dynamically injected here -->
         </div>
-        <!-- Pagination (Navigation Bar) -->
-        <div id="pagination" class="pagination"></div>
-        <button id="next-button">Next</button>
-        <button id="deselect-all-button">Deselect All</button>
+
+        <div id="empty-state" class="hidden">No items match your search.</div>
+
+        <div id="panel-footer">
+            <div id="pagination" class="pagination"></div>
+            <div class="footer-actions">
+                <button id="deselect-all-button" class="ghost-button">Deselect All</button>
+                <button id="next-button" class="primary-button">Preview &amp; Spawn</button>
+            </div>
+        </div>
     </div>
 
     <!-- Modal for Preview -->
     <div id="preview-modal" class="modal hidden">
         <div class="modal-content">
-            <h2>Preview Items</h2>
+            <div class="modal-header">
+                <h2>Preview Items</h2>
+            </div>
+
             <div id="preview-list"></div>
 
-            <label for="player-search" class="modal-label">Select Player:</label>
+            <label for="player-search" class="modal-label">Select Player</label>
             <div id="player-select-wrapper">
-                <input type="text" id="player-search" class="big-selector" placeholder="Search player..." autocomplete="off">
+                <input type="text" id="player-search" placeholder="Search player..." autocomplete="off">
                 <div id="player-dropdown" class="player-dropdown hidden">
                     <!-- Player options will be dynamically populated here -->
                 </div>
             </div>
 
             <div class="modal-actions">
-                <button id="spawn-button" class="big-button">Spawn Items</button>
-                <button id="close-modal" class="big-button secondary">Close</button>
+                <button id="spawn-button" class="primary-button">Spawn Items</button>
+                <button id="close-modal" class="ghost-button">Close</button>
             </div>
         </div>
     </div>
