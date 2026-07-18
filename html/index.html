@@ -26,11 +26,13 @@
             <h2>Preview Items</h2>
             <div id="preview-list"></div>
 
-            <label for="player-list" class="modal-label">Select Player:</label>
-            <select id="player-list" class="big-selector">
-                <option value="self">Yourself</option>
-                <!-- Player list will be dynamically populated here -->
-            </select>
+            <label for="player-search" class="modal-label">Select Player:</label>
+            <div id="player-select-wrapper">
+                <input type="text" id="player-search" class="big-selector" placeholder="Search player..." autocomplete="off">
+                <div id="player-dropdown" class="player-dropdown hidden">
+                    <!-- Player options will be dynamically populated here -->
+                </div>
+            </div>
 
             <div class="modal-actions">
                 <button id="spawn-button" class="big-button">Spawn Items</button>

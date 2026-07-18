@@ -15,12 +15,17 @@ const nextButton = document.getElementById('next-button');
 const deselectAll = document.getElementById('deselect-all-button');
 const modal = document.getElementById('preview-modal');
 const previewList = document.getElementById('preview-list');
-const playerList = document.getElementById('player-list');
+const playerSearch = document.getElementById('player-search');
+const playerDropdown = document.getElementById('player-dropdown');
+let selectedPlayerId = 'self';
+let selectedPlayerName = 'Yourself';
 const spawnButton = document.getElementById('spawn-button');
 const closeModal = document.getElementById('close-modal');
 const searchInput = document.getElementById('search');
 const grid = document.getElementById('item-grid');
 const paginationContainer = document.getElementById('pagination');
+
+playerSearch.value = selectedPlayerName;
 
 window.addEventListener('message', function(event) {
     if (event.data.type === 'show') {
@@ -44,14 +49,73 @@ function sortItems() {
 }
 
 function updatePlayerList(players) {
-    playerList.innerHTML = '<option value="self" selected>Yourself</option>';
-    players.forEach(player => {
-        const option = document.createElement('option');
-        option.value = player.id;
-        option.textContent = player.name;
-        playerList.appendChild(option);
+    // Reset selection if the previously selected player is no longer online
+    if (selectedPlayerId !== 'self' && !players.some(player => String(player.id) === String(selectedPlayerId))) {
+        selectPlayer('self', 'Yourself');
+    }
+    renderPlayerDropdown('');
+}
+
+// Render the filtered player dropdown list
+function renderPlayerDropdown(query) {
+    const search = query.toLowerCase();
+    playerDropdown.innerHTML = '';
+
+    const options = [{ id: 'self', name: 'Yourself' }, ...players];
+    const matches = options.filter(player =>
+        player.name.toLowerCase().includes(search) || String(player.id).toLowerCase().includes(search)
+    );
+
+    if (matches.length === 0) {
+        const emptyOption = document.createElement('div');
+        emptyOption.classList.add('player-option', 'no-results');
+        emptyOption.textContent = 'No players found';
+        playerDropdown.appendChild(emptyOption);
+        return;
+    }
+
+    matches.forEach(player => {
+        const option = document.createElement('div');
+        option.classList.add('player-option');
+        option.textContent = player.id === 'self' ? player.name : `${player.name} - ${player.id}`;
+        option.addEventListener('click', () => selectPlayer(player.id, player.name));
+        playerDropdown.appendChild(option);
     });
 }
+
+// Handle Player Selection
+function selectPlayer(id, name) {
+    selectedPlayerId = id;
+    selectedPlayerName = name;
+    playerSearch.value = name;
+    playerDropdown.classList.add('hidden');
+}
+
+// Position the dropdown against the input so it isn't clipped by the modal's overflow
+function positionPlayerDropdown() {
+    const rect = playerSearch.getBoundingClientRect();
+    playerDropdown.style.left = `${rect.left}px`;
+    playerDropdown.style.top = `${rect.bottom + 4}px`;
+    playerDropdown.style.width = `${rect.width}px`;
+}
+
+playerSearch.addEventListener('input', () => {
+    renderPlayerDropdown(playerSearch.value);
+    positionPlayerDropdown();
+    playerDropdown.classList.remove('hidden');
+});
+
+playerSearch.addEventListener('focus', () => {
+    renderPlayerDropdown(playerSearch.value);
+    positionPlayerDropdown();
+    playerDropdown.classList.remove('hidden');
+});
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('#player-select-wrapper')) {
+        playerDropdown.classList.add('hidden');
+    }
+});
 
 function initializeGrid() {
     grid.innerHTML = ''; 
@@ -201,7 +265,6 @@ closeModal.addEventListener('click', () => {
 
 // Handle Spawn Items
 spawnButton.addEventListener('click', () => {
-    const selectedPlayerId = playerList.value;
     fetch(`https://${GetParentResourceName()}/spawnItems`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

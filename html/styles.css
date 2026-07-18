@@ -181,12 +181,22 @@ input::-webkit-inner-spin-button {
     background: var(--tertiary-color);
     padding: 30px;
     border-radius: 12px;
-    width: 500px;
-    max-height: 90%;
+    width: 650px;
+    max-width: 90vw;
+    max-height: 90vh;
     overflow-y: auto;
     text-align: center;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     color: white;
+}
+
+#preview-list {
+    max-height: 35vh;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 20px;
+    padding-right: 0.5rem;
+    box-sizing: border-box;
 }
 
 .modal-label {
@@ -197,21 +207,57 @@ input::-webkit-inner-spin-button {
     color: var(--primary-border-color);
 }
 
-#player-list {
+#player-select-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#player-search {
     width: 100%;
-    padding: 15px;
-    font-size: 1.2em;
+    padding: 18px;
+    font-size: 1.3em;
     border: 2px solid var(--primary-border-color);
     border-radius: 8px;
     background-color: var(--primary-color);
     color: white;
-    margin-bottom: 20px;
+    box-sizing: border-box;
     transition: border-color 0.3s ease;
 }
 
-#player-list:focus {
+#player-search:focus {
     border-color: var(--error-color);
     outline: none;
+}
+
+.player-dropdown {
+    position: fixed;
+    max-height: 40vh;
+    overflow-y: auto;
+    background-color: var(--tertiary-color);
+    border: 2px solid var(--primary-border-color);
+    border-radius: 8px;
+    z-index: 2000;
+    text-align: left;
+}
+
+.player-option {
+    padding: 12px 15px;
+    color: white;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+.player-option:hover {
+    background-color: var(--primary-border-color);
+}
+
+.player-option.no-results {
+    color: rgba(255, 255, 255, 0.5);
+    cursor: default;
+}
+
+.player-option.no-results:hover {
+    background-color: transparent;
 }
 
 /* Big Buttons */
@@ -244,19 +290,6 @@ input::-webkit-inner-spin-button {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-}
-
-/* Player List Styling */
-#player-list option {
-    background-color: var(--tertiary-color);
-    color: white;
-    padding: 10px;
-}
-
-/* Hover effect on options */
-#player-list option:hover {
-    background-color: var(--primary-border-color);
-    color: white;
 }
 
 #next-button {
