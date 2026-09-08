@@ -427,11 +427,11 @@ SConfig.GetItems = function()
             item = "WEAPON_MELEE_HAMMER",
             type = "weapon",
         },
-        {
+        --[[{
             label = "High Roller Double-Action Revolver",
             item = "WEAPON_REVOLVER_DOUBLEACTION_GAMBLER",
             type = "weapon",
-        },
+        },]]
         -- List of predefined items and weapons
     }
     local result = MySQL.Sync.fetchAll("SELECT * FROM items", {})
