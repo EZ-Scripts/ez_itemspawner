@@ -1,0 +1,80 @@
+Lang = {
+    suggestion = "Open the item spawner",
+
+    notify = {
+        noPermission = "You don't have permission to use this",
+        gave = "Gave %s to %s",
+        gaveSome = "Gave %s to %s. %s couldn't be given (see the panel)",
+        gaveNone = "Nothing was given to %s",
+        received = "You received: %s",
+    },
+
+    -- Why a line couldn't be given / why the whole give was refused
+    errors = {
+        noPermission = "You don't have permission to do that",
+        busy = "One moment, still giving the last lot",
+        invalid = "That didn't look right",
+        empty = "Pick something to give first",
+        tooMany = "That's too many different things at once (max %s)",
+        noPlayer = "That player isn't online any more",
+        noCharacter = "That player hasn't picked a character yet",
+        unknown = "doesn't exist (any more)",
+        hidden = "can't be given",
+        amount = "isn't a valid amount",
+        cantCarry = "won't fit in their inventory",
+        failed = "vorp_inventory refused it",
+    },
+
+    log = {
+        title = "Item Spawner",
+        player = "Player",
+        admin = "Admin",
+        given = "Given",
+        notGiven = "Not given",
+        playerField = "Player: %s",
+        noInfo = "No info available.",
+    },
+
+    -- Text in the panel
+    panel = {
+        title = "Item Spawner",
+        items = "Items",
+        weapons = "Weapons",
+        search = "Search by name or label...",
+        allGroups = "All groups",
+        noGroup = "Other",
+        nothingFound = "Nothing matches your search",
+        noItems = "There are no items",
+        countItems = "%s items",
+        countWeapons = "%s weapons",
+        refresh = "Refresh",
+        refreshed = "Item and player lists are up to date",
+        close = "Close",
+
+        basket = "To give",
+        basketEmpty = "Click items or weapons on the left to add them here",
+        recipient = "Give to",
+        recipientSearch = "Search by name or ID...",
+        yourself = "Yourself",
+        noPlayers = "No players found",
+        amount = "Amount",
+        max = "max %s",
+        remove = "Remove",
+        clear = "Clear",
+        lineLimit = "You can give at most %s different things at once",
+        give = "Give",
+        lines = "%s different, %s in total",
+
+        confirmTitle = "Give these?",
+        confirmTo = "To %s",
+        confirm = "Give",
+        cancel = "Cancel",
+
+        result = "Gave %s to %s",
+        resultSome = "Gave %s to %s, the rest is still in the list",
+        resultNone = "Nothing could be given",
+        lineFailed = "%s %s",
+        timeout = "The server didn't answer, check the server console",
+        weapon = "Weapon",
+    },
+}
