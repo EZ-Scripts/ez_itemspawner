@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>ez_itemspawner</title>
+    <script>
+        // The shared ez look (ez_ui): nui://ez_ui/ in game, the ez_ui folder next door in a browser preview
+        window.EZ_UI = typeof GetParentResourceName === "function" ? "nui://ez_ui/" : "../../ez_ui/";
+        document.write('<link rel="stylesheet" href="' + EZ_UI + 'ez.css">');
+        document.write('<script src="' + EZ_UI + 'ez.js"><\/script>');
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>

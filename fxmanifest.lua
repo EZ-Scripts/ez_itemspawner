@@ -15,7 +15,6 @@ files {
     'html/index.html',
     'html/style.css',
     'html/app.js',
-    'html/assets/**/*',
 }
 
 shared_scripts {
@@ -38,6 +37,7 @@ server_scripts {
 }
 
 dependencies {
+    'ez_ui',
     'vorp_core',
     'vorp_inventory',
     'oxmysql',

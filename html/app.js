@@ -52,15 +52,7 @@ function request(name, payload) {
     });
 }
 
-const sounds = {};
-function sound(name, volume = 0.25) {
-    try {
-        const audio = sounds[name] || (sounds[name] = new Audio(`assets/sounds/${name}.mp3`));
-        audio.volume = volume;
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
-    } catch (e) {}
-}
+const sound = (name, volume = 0.25) => EZ.sound(name, volume); // ez_ui
 
 function esc(text) {
     return String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -201,12 +193,12 @@ function renderPager(page, pages, total) {
     if (pages <= 1) return ($("pager").innerHTML = "");
     const nums = new Set([1, pages, page - 1, page, page + 1].filter((n) => n >= 1 && n <= pages));
     const sorted = [...nums].sort((a, b) => a - b);
-    let html = `<button class="page page--arrow" data-act="page" data-page="${page - 1}"${page === 1 ? " disabled" : ""}><img src="assets/images/selection_arrow_left.png"></button>`;
+    let html = `<button class="page page--arrow" data-act="page" data-page="${page - 1}"${page === 1 ? " disabled" : ""}><img src="${EZ.BASE}images/selection_arrow_left.png"></button>`;
     sorted.forEach((n, i) => {
         if (i > 0 && n - sorted[i - 1] > 1) html += `<span class="page page--gap">…</span>`;
         html += `<button class="page${n === page ? " active" : ""}" data-act="page" data-page="${n}">${n}</button>`;
     });
-    html += `<button class="page page--arrow" data-act="page" data-page="${page + 1}"${page === pages ? " disabled" : ""}><img src="assets/images/selection_arrow_right.png"></button>`;
+    html += `<button class="page page--arrow" data-act="page" data-page="${page + 1}"${page === pages ? " disabled" : ""}><img src="${EZ.BASE}images/selection_arrow_right.png"></button>`;
     const from = (page - 1) * S.pageSize + 1;
     html += `<span class="pager__info">${from}-${Math.min(total, page * S.pageSize)} / ${total}</span>`;
     $("pager").innerHTML = html;
